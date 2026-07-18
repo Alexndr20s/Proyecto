@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora & Pizarra Virtual</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Panel Izquierdo: Calculadora e Historial -->
+        <div class="panel-left">
+            <div class="calculator-wrapper">
+                <div class="calc-header">
+                    <div class="icon">🧮</div>
+                    <h2>Calculadora</h2>
+                </div>
+                <div class="display" id="calcDisplay">
+                    <div class="expression" id="calcExpression"></div>
+                    <div class="result" id="calcResult">0</div>
+                </div>
+                <div class="buttons-grid">
+                    <button class="btn btn-clear" onclick="calcClearAll()">C</button>
+                    <button class="btn btn-function" onclick="calcBackspace()">⌫</button>
+                    <button class="btn btn-function" onclick="calcInput('%')">%</button>
+                    <button class="btn btn-operator" onclick="calcInput('/')">÷</button>
+
+                    <button class="btn btn-number" onclick="calcInput('7')">7</button>
+                    <button class="btn btn-number" onclick="calcInput('8')">8</button>
+                    <button class="btn btn-number" onclick="calcInput('9')">9</button>
+                    <button class="btn btn-operator" onclick="calcInput('*')">×</button>
+
+                    <button class="btn btn-number" onclick="calcInput('4')">4</button>
+                    <button class="btn btn-number" onclick="calcInput('5')">5</button>
+                    <button class="btn btn-number" onclick="calcInput('6')">6</button>
+                    <button class="btn btn-operator" onclick="calcInput('-')">−</button>
+
+                    <button class="btn btn-number" onclick="calcInput('1')">1</button>
+                    <button class="btn btn-number" onclick="calcInput('2')">2</button>
+                    <button class="btn btn-number" onclick="calcInput('3')">3</button>
+                    <button class="btn btn-operator" onclick="calcInput('+')">+</button>
+
+                    <button class="btn btn-function" onclick="calcInput('±')">±</button>
+                    <button class="btn btn-number btn-zero" onclick="calcInput('0')">0</button>
+                    <button class="btn btn-number" onclick="calcInput('.')">.</button>
+                    <button class="btn btn-equals" onclick="calcCalculate()">=</button>
+
+                    <button class="btn btn-function" onclick="calcInput('√')">√</button>
+                    <button class="btn btn-function" onclick="calcInput('²')">x²</button>
+                    <button class="btn btn-function" onclick="calcInput('(')">(</button>
+                    <button class="btn btn-function" onclick="calcInput(')')">)</button>
+                </div>
+            </div>
+
+            <div class="history-wrapper">
+                <div class="history-header">
+                    <h3>📋 Historial</h3>
+                    <button class="btn-clear-history" onclick="clearHistory()">Limpiar</button>
+                </div>
+                <ul class="history-list" id="historyList">
+                    <li class="history-empty">Sin operaciones aún</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Panel Derecho: Pizarra Virtual -->
+        <div class="panel-right">
+            <div class="whiteboard-wrapper">
+                <div class="wb-header">
+                    <h2>🎨 Pizarra Virtual</h2>
+                    <div class="toolbar">
+                        <div class="tool-group">
+                            <button class="tool-btn active" id="toolPencil" onclick="setTool('pencil')" title="Lápiz">✏️</button>
+                            <button class="tool-btn" id="toolEraser" onclick="setTool('eraser')" title="Borrador">🧹</button>
+                            <button class="tool-btn" id="toolLine" onclick="setTool('line')" title="Línea">📏</button>
+                            <button class="tool-btn" id="toolRect" onclick="setTool('rect')" title="Rectángulo">⬜</button>
+                            <button class="tool-btn" id="toolCircle" onclick="setTool('circle')" title="Círculo">⭕</button>
+                            <button class="tool-btn" id="toolTriangle" onclick="setTool('triangle')" title="Triángulo">🔺</button>
+                        </div>
+                        <input type="color" id="colorPicker" value="#1a1a2e" title="Color del pincel">
+                        <input type="range" id="brushSize" min="1" max="30" value="3" title="Tamaño del pincel">
+                        <span class="size-label" id="sizeLabel">3px</span>
+                        <button class="btn-clear-board" onclick="clearBoard()">🗑️ Limpiar pizarra</button>
+                    </div>
+                </div>
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="whiteboardCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
